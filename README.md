@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/notionize-logo.png" alt="Notionize logo" width="120">
+  <img src="assets/notionize-logo.png" alt="Notionize NichyX logo" width="120">
 </p>
 
-<h1 align="center">Notionize</h1>
+<h1 align="center">Notionize NichyX</h1>
 
 <p align="center">
   Write in Obsidian the way you write in Notion. Your notes stay plain Markdown.
@@ -15,13 +15,13 @@
   <img src="https://img.shields.io/badge/Obsidian-1.9%2B-7c3aed" alt="Obsidian 1.9+">
 </p>
 
-![Notionize demo](assets/demo.gif)
+![Notionize NichyX demo](assets/demo.gif)
 
 ## Why
 
 Many of us moved from Notion to Obsidian for local, file-based notes, but still miss how easy Notion feels to write in: a slash menu, blocks you can drag around, and no md syntax.
 
-Notionize brings that editing experience to Obsidian without changing the final content of your files. Every block is written as standard Markdown, and if you disable the plugin your notes look exactly as they did before.
+Notionize NichyX brings that editing experience to Obsidian without changing the final content of your files. Every block is written as standard Markdown, and if you disable the plugin your notes look exactly as they did before.
 
 ## Features
 
@@ -70,13 +70,13 @@ A toggle is a plain `+` list item with its children indented underneath. Click t
 
 ### From the community directory
 
-Once Notionize is approved: **Settings → Community plugins → Browse**, search for **Notionize**, then install and enable it.
+Once Notionize is approved: **Settings → Community plugins → Browse**, search for **Notionize NichyX**, then install and enable it.
 
 ### Manual installation
 
 1. Download `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/AvzLucas/notionize/releases/latest).
 2. Create the folder `.obsidian/plugins/notionize` inside your vault and copy the three files into it.
-3. In Obsidian, open **Settings → Community plugins**, enable community plugins if needed, and turn on **Notionize**.
+3. In Obsidian, open **Settings → Community plugins**, enable community plugins if needed, and turn on **Notionize NichyX**.
 
 ### Requirements
 

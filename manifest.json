@@ -1,9 +1,9 @@
 {
   "id": "notionize",
-  "name": "Notionize",
-  "version": "1.0.1",
+  "name": "Notionize NichyX",
+  "version": "1.1.0",
   "minAppVersion": "1.9.0",
   "description": "Write like in Notion: a slash menu, drag handles to move blocks, and Markdown that stays out of sight while your notes remain plain Markdown.",
-  "author": "Lucas Avozani",
+  "author": "NichyX",
   "isDesktopOnly": false
 }

@@ -1,6 +1,6 @@
 {
-  "name": "notionize",
-  "version": "1.0.0",
+  "name": "notionize-nichyx",
+  "version": "1.1.0",
   "description": "A Notion-like writing experience for Obsidian.",
   "main": "main.js",
   "type": "module",
