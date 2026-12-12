@@ -45,39 +45,73 @@ export class CalloutLabelWidget extends WidgetType {
   constructor(
     private readonly calloutType: string,
     private readonly showName: boolean,
+    private readonly at: number,
   ) {
     super();
   }
 
   eq(other: CalloutLabelWidget): boolean {
-    return other.calloutType === this.calloutType && other.showName === this.showName;
+    return other.calloutType === this.calloutType && other.showName === this.showName && other.at === this.at;
   }
 
-  toDOM(): HTMLElement {
+  toDOM(view: EditorView): HTMLElement {
     const label = createSpan();
     label.className = "nz-callout-label";
+    label.setAttribute("aria-label", "Show the callout markdown");
     const icon = label.createSpan({ cls: "nz-callout-icon" });
     setIcon(icon, calloutIcon(this.calloutType));
     if (this.showName) {
       label.createSpan({ cls: "nz-callout-name", text: this.calloutType.charAt(0).toUpperCase() + this.calloutType.slice(1) });
     }
+    label.addEventListener("mousedown", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    label.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      view.dispatch({ selection: { anchor: this.at }, userEvent: "select" });
+      view.focus();
+    });
     return label;
+  }
+
+  ignoreEvent(): boolean {
+    return true;
   }
 }
 
 export class CodeLabelWidget extends WidgetType {
-  constructor(private readonly language: string) {
+  constructor(
+    private readonly language: string,
+    private readonly at: number,
+  ) {
     super();
   }
 
   eq(other: CodeLabelWidget): boolean {
-    return other.language === this.language;
+    return other.language === this.language && other.at === this.at;
   }
 
-  toDOM(): HTMLElement {
+  toDOM(view: EditorView): HTMLElement {
     const label = createSpan();
     label.className = "nz-code-label";
     label.textContent = this.language || "code";
+    label.setAttribute("aria-label", "Show the code fence");
+    label.addEventListener("mousedown", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+    label.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      view.dispatch({ selection: { anchor: this.at }, userEvent: "select" });
+      view.focus();
+    });
     return label;
+  }
+
+  ignoreEvent(): boolean {
+    return true;
   }
 }

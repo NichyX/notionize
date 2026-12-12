@@ -10,8 +10,22 @@ describe("insertion", () => {
     expect(insertion("callout", "")).toEqual({ text: "> [!note]\n> ", cursor: 12 });
   });
 
-  test("a code block puts the cursor on the empty middle line, indented", () => {
-    expect(insertion("code", "  ")).toEqual({ text: "```\n  \n  ```", cursor: 6 });
+  test("a code block has an empty line, the writing line and an empty line, indented", () => {
+    expect(insertion("code", "  ")).toEqual({ text: "```\n  \n  \n  \n  ```\n", cursor: 9 });
+  });
+
+  test("a code block leaves an empty line after its closing fence", () => {
+    const { text } = insertion("code", "");
+    expect(text.endsWith("```\n")).toBe(true);
+    expect(text.split("\n").at(-1)).toBe("");
+  });
+
+  test("a code block takes the chosen language in its fence", () => {
+    expect(insertion("code", "", undefined, "javascript")).toEqual({ text: "```javascript\n\n\n\n```\n", cursor: 15 });
+  });
+
+  test("a language with spaces or backticks does not break the fence", () => {
+    expect(insertion("code", "", undefined, "java script`").text).toBe("```javascript\n\n\n\n```\n");
   });
 
   test("a toggle is a + item with the cursor on its title", () => {

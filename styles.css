@@ -89,6 +89,7 @@ body.nz-dragging * {
 
 .nz-callout-label {
   display: inline-flex;
+  cursor: pointer;
   align-items: center;
   gap: 0.35em;
   margin-inline-end: 0.35em;
@@ -109,6 +110,7 @@ body.nz-dragging * {
 
 .nz-code-label {
   display: inline-block;
+  cursor: pointer;
   padding: 0 0.45em;
   border-radius: var(--radius-s);
   background: var(--background-modifier-hover);

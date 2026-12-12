@@ -6,6 +6,7 @@ import { parseBlocks } from "../../core/blocks/parseBlocks";
 import { isInsideCodeOrFrontmatter } from "../../core/blocks/query";
 import { insertion, isView, keepsIndent, type InsertKind } from "../../core/ops/templates";
 import { FolderSuggestModal } from "./folderSuggestModal";
+import { LanguageSuggestModal } from "./languageSuggestModal";
 import { slashMenuOptions, type SlashMenuOption } from "./slashMenuOptions";
 
 export class SlashMenuSuggest extends EditorSuggest<SlashMenuOption> {
@@ -58,11 +59,26 @@ export class SlashMenuSuggest extends EditorSuggest<SlashMenuOption> {
       return;
     }
 
+    if (option.kind === "code") {
+      new LanguageSuggestModal(this.app, (language) => {
+        this.insert(editor, from, end, option.kind, indentation, undefined, language);
+      }).open();
+      return;
+    }
+
     this.insert(editor, from, end, option.kind, indentation);
   }
 
-  private insert(editor: Editor, from: EditorPosition, end: EditorPosition, kind: InsertKind, indentation: string, folder?: string): void {
-    const { text, cursor } = insertion(kind, indentation, folder);
+  private insert(
+    editor: Editor,
+    from: EditorPosition,
+    end: EditorPosition,
+    kind: InsertKind,
+    indentation: string,
+    folder?: string,
+    language?: string,
+  ): void {
+    const { text, cursor } = insertion(kind, indentation, folder, language);
     editor.focus();
     editor.replaceRange(text, from, end);
     editor.setCursor(editor.offsetToPos(editor.posToOffset(from) + cursor));

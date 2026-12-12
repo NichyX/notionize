@@ -24,6 +24,10 @@ export function activeBlocks(state: EditorState, blocks: Block[]): Block[] {
   });
 }
 
+function touchesLine(state: EditorState, from: number, to: number): boolean {
+  return state.selection.ranges.some((range) => range.from <= to && range.to >= from);
+}
+
 function build(state: EditorState): Hidden {
   if (!isLivePreview(state)) return EMPTY;
 
@@ -53,9 +57,14 @@ function build(state: EditorState): Hidden {
         block.continuation.forEach(fadeOut);
         break;
       case "callout": {
-        const headerEnd = state.doc.lineAt(block.from).to;
-        const hasTitle = text.slice(block.marker.to, headerEnd).trim() !== "";
-        replace(block.marker, Decoration.replace({ widget: new CalloutLabelWidget(block.calloutType, !hasTitle) }));
+        const header = state.doc.lineAt(block.from);
+        const hasTitle = state.doc.sliceString(block.marker.to, header.to).trim() !== "";
+        if (!touchesLine(state, header.from, header.to)) {
+          replace(
+            block.marker,
+            Decoration.replace({ widget: new CalloutLabelWidget(block.calloutType, !hasTitle, Math.max(block.marker.from, block.marker.to - 1)) }),
+          );
+        }
         block.continuation.forEach((range) => replace(range));
         const style = `--callout-color: ${calloutColorVar(block.calloutType)}`;
         for (let line = block.line; line <= block.endLine; line++) {
@@ -74,10 +83,14 @@ function build(state: EditorState): Hidden {
         );
         break;
       }
-      case "code":
-        replace(block.marker, Decoration.replace({ widget: new CodeLabelWidget(block.language) }));
-        replace(block.closing);
+      case "code": {
+        const fenceLine = state.doc.lineAt(block.from);
+        const revealed = touchesLine(state, fenceLine.from, fenceLine.to);
+        if (!revealed) {
+          replace(block.marker, Decoration.replace({ widget: new CodeLabelWidget(block.language, block.marker.to) }));
+        }
         break;
+      }
     }
   }
 
