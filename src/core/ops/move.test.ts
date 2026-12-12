@@ -51,7 +51,66 @@ describe("moveBlock", () => {
 
   test("a multi-line callout moves as one block", () => {
     const text = "Top\n> [!note] T\n> body\nEnd";
-    expect(move(text, 1, 0, "before")).toBe("> [!note] T\n> body\nTop\nEnd");
+    expect(move(text, 1, 0, "before")).toBe("> [!note] T\n> body\n\nTop\nEnd");
+  });
+
+  test("a paragraph dropped above another keeps a blank line below it", () => {
+    const text = "A\nB\nC";
+    expect(move(text, 2, 0, "before")).toBe("C\n\nA\nB");
+  });
+
+  test("a code block dropped above a paragraph keeps a blank line below it", () => {
+    const text = "A\n```js\ncode\n```\nB";
+    expect(move(text, 1, 0, "before")).toBe("```js\ncode\n```\n\nA\nB");
+  });
+
+  test("an existing blank line below the dropped block is kept once", () => {
+    const text = "A\n\nB";
+    expect(move(text, 2, 0, "before")).toBe("B\n\nA\n");
+  });
+
+  test("a block dropped at the end of the note ends with a newline", () => {
+    const text = "A\nB";
+    expect(move(text, 0, 1, "after")).toBe("B\nA\n");
+  });
+
+  test("list items are not split by a blank line", () => {
+    expect(move(list, 0, 2, "after")).toBe("- b\n- c\n- a");
+  });
+
+  test("a paragraph dropped below another keeps a blank line below it", () => {
+    const text = "A\nB\nC\nD";
+    expect(move(text, 0, 2, "after")).toBe("B\nC\nA\n\nD");
+  });
+
+  test("a paragraph dropped below the last block ends with a newline", () => {
+    const text = "A\nB\nC";
+    expect(move(text, 0, 2, "after")).toBe("B\nC\nA\n");
+  });
+
+  test("a code block dropped below a paragraph keeps a blank line below it", () => {
+    const text = "```js\ncode\n```\nA\nB";
+    expect(move(text, 0, 3, "after")).toBe("A\n```js\ncode\n```\n\nB");
+  });
+
+  test("a paragraph dropped below a code block keeps a blank line below it", () => {
+    const text = "A\n```js\ncode\n```\nB";
+    expect(move(text, 0, 1, "after")).toBe("```js\ncode\n```\nA\n\nB");
+  });
+
+  test("a paragraph dropped below a callout keeps a blank line below it", () => {
+    const text = "A\n> [!note] T\n> body\nB";
+    expect(move(text, 0, 1, "after")).toBe("> [!note] T\n> body\nA\n\nB");
+  });
+
+  test("a paragraph dropped below another in a note with blank lines keeps one blank line below", () => {
+    const text = "A\n\nB\n\nC";
+    expect(move(text, 0, 2, "after")).toBe("\nB\nA\n\nC");
+  });
+
+  test("a paragraph dropped above another in a note with blank lines keeps one blank line below", () => {
+    const text = "A\n\nB\n\nC";
+    expect(move(text, 4, 0, "before")).toBe("C\n\nA\n\nB\n");
   });
 
   test("the cursor lands at the end of the moved block's first line", () => {

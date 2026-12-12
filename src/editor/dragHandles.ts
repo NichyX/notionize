@@ -29,6 +29,7 @@ const MOVE_THRESHOLD = 4;
 const SCROLL_EDGE = 40;
 const SCROLL_STEP = 12;
 const GHOST_LINES = 6;
+const HANDLE_GAP = 48;
 
 export function dragHandles(options: DragOptions) {
   return ViewPlugin.fromClass(
@@ -265,7 +266,9 @@ export function dragHandles(options: DragOptions) {
       }
 
       private handleLeft(block: Block): number {
-        const left = this.leftOf(block) - 24;
+        const label = this.lineElementAt(block.from)?.querySelector(".nz-code-label")?.getBoundingClientRect();
+        const edge = label && label.width > 0 ? label.left : this.leftOf(block);
+        const left = edge - HANDLE_GAP;
         const arrow = this.lineElementAt(block.from)?.querySelector(".cm-fold-indicator .collapse-indicator");
         const box = arrow?.getBoundingClientRect();
         return box && box.width > 0 ? Math.min(left, box.left - 20) : left;
